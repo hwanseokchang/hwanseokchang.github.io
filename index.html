@@ -167,7 +167,8 @@
     padding: 0.12rem 0.5rem; border-radius: 3px; margin-bottom: 0.45rem; font-weight: 500;
   }
   .pub-badge.published, .pub-badge.accepted { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
-  .pub-badge.in-prep { background: #fff8e1; color: #e65100; border: 1px solid #ffe082; }
+  .pub-badge.submitted { background: var(--accent-light); color: var(--accent); border: 1px solid #b3d1ea; }
+  .pub-badge.in-revision, .pub-badge.in-prep { background: #fff8e1; color: #e65100; border: 1px solid #ffe082; }
   .pub-badge.patent { background: var(--accent-light); color: var(--accent); border: 1px solid #b3d1ea; }
   .pub-title { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); line-height: 1.5; margin-bottom: 0.3rem; }
   .pub-authors { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.25rem; line-height: 1.6; }
@@ -606,21 +607,56 @@
     <p class="section-label">// 03</p>
     <h2>Publications</h2>
     <div class="pub-stat">
-      Published <span>4</span> journal articles &nbsp;&middot;&nbsp; In preparation: <span>4</span> manuscripts &nbsp;&middot;&nbsp; <span>3</span> patent applications
+      Published: <span>4</span> &nbsp;&middot;&nbsp; Accepted: <span>2</span> &nbsp;&middot;&nbsp; Submitted: <span>2</span>
       <br>
-      1st &amp; corresponding: <span>5</span> &nbsp;&middot;&nbsp; Co-authored: <span>3</span>
+      In revision: <span>1</span> &nbsp;&middot;&nbsp; In preparation: <span>1</span> &nbsp;&middot;&nbsp; <span>3</span> patent applications
+      <br>
+      1st &amp; corresponding: <span>5</span> &nbsp;&middot;&nbsp; Co-authored: <span>5</span>
       <br>
       <span style="font-size:0.68rem; color:var(--text-muted);">&#x2020; equal contribution / * corresponding author</span>
     </div>
     <div class="pub-filter">
       <button class="pub-filter-btn active" onclick="filterPubs('all', this)">All</button>
       <button class="pub-filter-btn" onclick="filterPubs('published', this)">Published</button>
+      <button class="pub-filter-btn" onclick="filterPubs('accepted', this)">Accepted</button>
+      <button class="pub-filter-btn" onclick="filterPubs('submitted', this)">Submitted</button>
+      <button class="pub-filter-btn" onclick="filterPubs('in-revision', this)">In Revision</button>
       <button class="pub-filter-btn" onclick="filterPubs('in-prep', this)">In Preparation</button>
       <button class="pub-filter-btn" onclick="filterPubs('patent', this)">Patent</button>
     </div>
     <div class="pub-list">
+      <div class="pub-item" data-category="submitted">
+        <p class="pub-num">sub.2</p>
+        <div>
+          <span class="pub-badge submitted">Submitted</span>
+          <p class="pub-title">Shear-Band-Mediated Damage Tolerance in Wafer-Scale Triply Periodic Minimal Surface Nanoarchitectures</p>
+          <p class="pub-authors">Gwangmin Bae¹,†, <strong>Hwanseok Chang¹,†</strong>, Jihun Jung²,†, Tae Hee Lee³, Sang-Hyeon Nam⁴, Samuel Hwang¹, Jung-Wuk Hong³,*, Dongchan Jang²,*, and Seokwoo Jeon¹,*</p>
+          <p class="pub-journal">Nature Nanotechnology (Submitted)</p>
+        </div>
+      </div>
+
+      <div class="pub-item" data-category="in-revision">
+        <p class="pub-num">rev.1</p>
+        <div>
+          <span class="pub-badge in-revision">In Revision</span>
+          <p class="pub-title">Quasi-3D Interface Engineering for Footprint-Efficient Readout in Interface-Type RRAM</p>
+          <p class="pub-authors">Jaeik Lee, Ik Joon Seo, Shinhyeong Lee, Junseong Seo, <strong>Hwanseok Chang</strong>, Sungjoo Kwon, Myungwoo Choi, Yunseok Kim*, Gun Hwan Kim*, and Seokwoo Jeon*</p>
+          <p class="pub-journal">Advanced Science (In revision)</p>
+        </div>
+      </div>
+
+      <div class="pub-item" data-category="submitted">
+        <p class="pub-num">sub.1</p>
+        <div>
+          <span class="pub-badge submitted">Submitted</span>
+          <p class="pub-title">Toward Rational Design of 3D Gas-Sensing Architectures through Programmable Proximity-Field Nanopatterning</p>
+          <p class="pub-authors">Sunwoo Lee†, Yusin Kim†, <strong>Hwanseok Chang</strong>, Jaeik Lee, Jung Hwan Seo*, Donghwi Cho*, and Seokwoo Jeon*</p>
+          <p class="pub-journal">Advanced Materials (Submitted)</p>
+        </div>
+      </div>
+
       <div class="pub-item" data-category="in-prep">
-        <p class="pub-num">prep.4</p>
+        <p class="pub-num">prep.1</p>
         <div>
           <span class="pub-badge in-prep">In Preparation</span>
           <p class="pub-title">Prescribed volumetric light-field~</p>
@@ -629,18 +665,8 @@
         </div>
       </div>
 
-      <div class="pub-item" data-category="in-prep">
-        <p class="pub-num">prep.3</p>
-        <div>
-          <span class="pub-badge in-prep">In Preparation</span>
-          <p class="pub-title">Scalable Diamond-TPMS Ceramic Nanoarchitecture with Shear-Band-Mediated Damage Tolerance</p>
-          <p class="pub-authors">Gwangmin Bae¹,†, <strong>Hwanseok Chang¹,†</strong>, Jihoon Jeong²,†, Tae Hee Lee³, Samuel Hwang¹, Sang-Hyeon Nam⁴, Jung-Wuk Hong³,*, Dongchan Jang²,*, and Seokwoo Jeon¹,*</p>
-          <p class="pub-journal">(In preparation)</p>
-        </div>
-      </div>
-
-      <div class="pub-item" data-category="in-prep">
-        <p class="pub-num">prep.2</p>
+      <div class="pub-item" data-category="accepted">
+        <p class="pub-num">acc.2</p>
         <div>
           <span class="pub-badge accepted">Accepted</span>
           <p class="pub-title">Photoactivated Chemical Sensing Payload for Drone-Enabled Remote Environmental Monitoring</p>
@@ -649,8 +675,8 @@
         </div>
       </div>
 
-      <div class="pub-item" data-category="in-prep">
-        <p class="pub-num">prep.1</p>
+      <div class="pub-item" data-category="accepted">
+        <p class="pub-num">acc.1</p>
         <div>
           <span class="pub-badge accepted">Accepted</span>
           <p class="pub-title">Activation-Free Gas Sensing via Physisorption-Engineered 3D van der Waals Nanoarchitectures</p>
