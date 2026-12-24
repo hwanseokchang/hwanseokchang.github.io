@@ -815,7 +815,7 @@
           <p class="award-year">2026</p>
           <p class="award-title">BK21 우수 대학원생 국제 공동연수 지원 사업 선발</p>
           <p class="award-org">한국연구재단</p>
-          <p class="award-desc">연수기관: University of Illinois Urbana-Champaign (미국)<br>연수 연구실: <a href="https://matse.illinois.edu/people/profile/pbraun" target="_blank" rel="noopener noreferrer">Paul V. Braun</a> 교수 연구실<br>예정 기간: 2026년 11월&ndash;2027년 2월</p>
+          <p class="award-desc">연수기관: University of Illinois Urbana-Champaign (미국)<br>연수 연구실: <a href="https://matse.illinois.edu/people/profile/pbraun" target="_blank" rel="noopener noreferrer">Paul V. Braun</a> 교수 연구실<br>연수 기간: 2026년 11월&ndash;2027년 2월</p>
         </div>
       </div>
 
@@ -921,21 +921,14 @@
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <p class="timeline-period">2026.11 &mdash; 2027.02 (Tentative)</p>
-        <p class="timeline-role">Planned Research Visit</p>
-        <p class="timeline-org">University of Illinois Urbana-Champaign, USA</p>
+        <p class="timeline-period"><time datetime="2026-11">2026.11</time> &mdash; <time datetime="2027-02">2027.02</time></p>
+        <p class="timeline-role">Visiting Scholar</p>
+        <p class="timeline-org">University of Illinois Urbana-Champaign (UIUC), USA</p>
         <p class="timeline-detail">Host: <a href="https://matse.illinois.edu/people/profile/pbraun" target="_blank" rel="noopener noreferrer">Prof. Paul V. Braun</a>, Department of Materials Science and Engineering.</p>
       </div>
       <div class="timeline-item">
-        <div class="timeline-dot current"></div>
-        <p class="timeline-period">2025.03 &mdash; Present</p>
-        <p class="timeline-role">Ph.D. Candidate</p>
-        <p class="timeline-org">Department of Materials Science and Engineering, Korea University, Seoul</p>
-        <p class="timeline-detail">Nanomaterials for Electronics and Optics Lab.</p>
-      </div>
-      <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <p class="timeline-period">2022.09 &mdash; 2022.12</p>
+        <p class="timeline-period"><time datetime="2022-09">2022.09</time> &mdash; <time datetime="2022-12">2022.12</time></p>
         <p class="timeline-role">Research Intern</p>
         <p class="timeline-org">Electronic Materials Research Center, KIST, Seoul</p>
         <p class="timeline-detail">Electronic Thin Films Lab.</p>
@@ -1003,6 +996,14 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  document.querySelectorAll('#career .timeline-item').forEach(item => {
+    const [start, end] = item.querySelectorAll('.timeline-period time');
+    if (start && end) {
+      item.querySelector('.timeline-dot').classList.toggle('current', start.dateTime <= currentMonth && currentMonth <= end.dateTime);
+    }
+  });
 
   function filterPubs(type, btn) {
     document.querySelectorAll('.pub-filter-btn').forEach(b => b.classList.remove('active'));
