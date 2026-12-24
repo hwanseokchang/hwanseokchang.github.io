@@ -158,9 +158,6 @@
   }
   .pub-item[id] { scroll-margin-top: 56px; }
   .pub-item:last-child { border-bottom: none; }
-  .pub-preview { width: 200px; flex-shrink: 0; text-align: center; }
-  .pub-preview img { height: auto; }
-  .pub-preview a { color: var(--accent); }
   .pub-image-button { display: block; width: 200px; flex-shrink: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: center; cursor: zoom-in; }
   .pub-image-button img { display: block; width: 100%; border-radius: 4px; border: 2px solid #ddd; }
   .pub-image-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -224,7 +221,11 @@
 
   /* Lightbox */
   .lightbox { display: none; position: fixed; z-index: 999; inset: 0; background: rgba(0,0,0,0.78); align-items: center; justify-content: center; }
-  .lightbox.open { display: flex; }
+  .lightbox.open { display: flex; flex-direction: column; }
+  .lightbox-credit { display: none; margin-top: 0.5rem; color: #fff; font-size: 0.75rem; text-align: center; }
+  .lightbox-credit a { color: inherit; }
+  #lightbox-img[src="paper5.jpg"] { max-height: min(88vh, calc(100vh - 64px)); }
+  #lightbox-img[src="paper5.jpg"] + .lightbox-credit { display: block; }
   .lightbox img { max-width: 88vw; max-height: 88vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
   .lightbox-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.2rem; color: #fff; cursor: pointer; line-height: 1; background: none; border: none; opacity: 0.8; }
   .lightbox-close:hover { opacity: 1; }
@@ -413,8 +414,8 @@
   }
 
   .pub-item[id] { scroll-margin-top: 120px; }
-  .pub-preview, .pub-image-button { width: 100%; max-width: 260px; margin-bottom: 0.9rem; }
-  .pub-preview .pub-image-button, .pub-image-button img { margin-bottom: 0; }
+  .pub-image-button { width: 100%; max-width: 260px; margin-bottom: 0.9rem; }
+  .pub-image-button img { margin-bottom: 0; }
 
   .pub-title {
     font-size: 0.93rem;
@@ -482,7 +483,7 @@
     max-width: 100%;
   }
 
-  .pub-preview, .pub-image-button { max-width: 100%; }
+  .pub-image-button { max-width: 100%; }
 
   .contact-value {
     font-size: 0.8rem;
@@ -496,6 +497,9 @@
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
   <img id="lightbox-img" src="" alt="Award Certificate">
+  <p class="lightbox-credit" onclick="event.stopPropagation()">
+    &copy; The Author(s) 2026 &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-ND 4.0</a>
+  </p>
 </div>
 
 <nav>
@@ -683,20 +687,17 @@
       <div class="pub-item" data-category="published" id="s41467-026-80704-4">
         <p class="pub-num">[5]</p>
         <div style="display:flex;gap:1rem;align-items:flex-start;">
-          <div class="pub-preview">
-            <button type="button" class="pub-image-button" onclick="openLightbox('paper5.jpg', 'First page of Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures')" aria-label="Enlarge first page of Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures">
-              <img src="paper5.jpg" width="993" height="1319" alt="First page of Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures" loading="lazy">
-              <span class="pub-image-caption">Click to enlarge</span>
-            </button>
-            <span class="pub-image-caption">&copy; The Author(s) 2026<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-ND 4.0</a></span>
-          </div>
+          <button type="button" class="pub-image-button" onclick="openLightbox('paper5.jpg', 'Paper image: Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures')" aria-label="Enlarge image for Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures">
+            <img src="paper5.jpg" alt="Paper image: Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures">
+            <span class="pub-image-caption">Click to enlarge</span>
+          </button>
           <div>
             <span class="pub-badge published">Published</span>
             <p class="pub-title">Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures</p>
-            <p class="pub-authors"><strong>Hwanseok Chang†</strong>, Sunwoo Lee†, Youngkwon Kim†, Yea-Lee Lee, Yun-Gyu Lee, Jae Hun Hwang, Gyu-Li Kim, Gye Hyeon Lee, Dong Gyun Hong, Seung Yol Jeong, Yongseong Kim, Hak-Young Ahn, Seonggwang Yoo, Young-Seok Shim, Jung-Hoon Lee, Taeyong Eom, Jeong-O Lee, Seokwoo Jeon, Kwangjae Lee*, Myungwoo Choi*, and Donghwi Cho*</p>
-            <p class="pub-journal">Nature Communications, published online <time datetime="2026-12-24">24 December 2026</time></p>
-            <p class="pub-metrics metric-red" title="2025 Journal Impact Factor and JCR quartile">[IF=18.1, Multidisciplinary Sciences, Q1]</p>
-            <div class="pub-links"><a href="https://www.nature.com/articles/s41467-026-80704-4" target="_blank" rel="noopener noreferrer" class="pub-link">DOI 10.1038/s41467-026-80704-4</a></div>
+            <p class="pub-authors"><strong>Hwanseok Chang&#x2020;</strong>, Sunwoo Lee&#x2020;, Youngkwon Kim&#x2020;, Yea-Lee Lee, Yun-Gyu Lee, Jae Hun Hwang, Gyu-Li Kim, Gye Hyeon Lee, Dong Gyun Hong, Seung Yol Jeong, Yongseong Kim, Hak-Young Ahn, Seonggwang Yoo, Young-Seok Shim, Jung-Hoon Lee, Taeyong Eom, Jeong-O Lee, Seokwoo Jeon, Kwangjae Lee*, Myungwoo Choi*, Donghwi Cho*</p>
+            <p class="pub-journal" title="Published online 24 December 2026">Nature Communications, Article in Press, (2026)</p>
+            <p class="pub-metrics metric-red" title="2025 JCR rank 8/140">[IF=18.1, Multidisciplinary Sciences, Q1 (TOP 5.7%)]</p>
+            <div class="pub-links"><a href="https://www.nature.com/articles/s41467-026-80704-4" title="10.1038/s41467-026-80704-4" rel="noopener noreferrer" target="_blank" class="pub-link">DOI</a></div>
           </div>
         </div>
       </div>
