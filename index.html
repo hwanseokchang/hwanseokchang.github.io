@@ -156,7 +156,11 @@
     padding: 1.5rem 0; border-bottom: 1px solid var(--border);
     display: grid; grid-template-columns: 52px 1fr; gap: 1.25rem; align-items: start;
   }
+  .pub-item[id] { scroll-margin-top: 56px; }
   .pub-item:last-child { border-bottom: none; }
+  .pub-preview { width: 200px; flex-shrink: 0; text-align: center; }
+  .pub-preview img { height: auto; }
+  .pub-preview a { color: var(--accent); }
   .pub-image-button { display: block; width: 200px; flex-shrink: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: center; cursor: zoom-in; }
   .pub-image-button img { display: block; width: 100%; border-radius: 4px; border: 2px solid #ddd; }
   .pub-image-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -408,8 +412,9 @@
     border-radius: 8px !important;
   }
 
-  .pub-image-button { width: 100%; max-width: 260px; margin-bottom: 0.9rem; }
-  .pub-image-button img { margin-bottom: 0; }
+  .pub-item[id] { scroll-margin-top: 120px; }
+  .pub-preview, .pub-image-button { width: 100%; max-width: 260px; margin-bottom: 0.9rem; }
+  .pub-preview .pub-image-button, .pub-image-button img { margin-bottom: 0; }
 
   .pub-title {
     font-size: 0.93rem;
@@ -477,7 +482,7 @@
     max-width: 100%;
   }
 
-  .pub-image-button { max-width: 100%; }
+  .pub-preview, .pub-image-button { max-width: 100%; }
 
   .contact-value {
     font-size: 0.8rem;
@@ -607,7 +612,7 @@
     <p class="section-label">// 03</p>
     <h2>Publications</h2>
     <div class="pub-stat">
-      Published: <span>4</span> &nbsp;&middot;&nbsp; Accepted: <span>2</span> &nbsp;&middot;&nbsp; Submitted: <span>2</span>
+      Published: <span>5</span> &nbsp;&middot;&nbsp; Accepted: <span>1</span> &nbsp;&middot;&nbsp; Submitted: <span>2</span>
       <br>
       In revision: <span>1</span> &nbsp;&middot;&nbsp; In preparation: <span>1</span> &nbsp;&middot;&nbsp; <span>3</span> patent applications
       <br>
@@ -669,19 +674,30 @@
         <p class="pub-num">acc.1</p>
         <div>
           <span class="pub-badge accepted">Accepted</span>
-          <p class="pub-title">Activation-Free Gas Sensing via Physisorption-Engineered 3D van der Waals Nanoarchitectures</p>
-          <p class="pub-authors"><strong>Hwanseok Chang†</strong>, Sunwoo Lee†, Youngkwon Kim†, Yea-Lee Lee, Yun-Gyu Lee, Jae Hun Hwang, Gyu-Li Kim, Gye Hyeon Lee, Dong Gyun Hong, Seung Yol Jeong, Yongseong Kim, Hak-Young Ahn, Seonggwang Yoo, Young-Seok Shim, Jung-Hoon Lee, Taeyong Eom, Jeong-O Lee, Seokwoo Jeon, Kwangjae Lee*, Myungwoo Choi*, and Donghwi Cho*</p>
+          <p class="pub-title">Photoactivated Chemical Sensing Payload for Drone-Enabled Remote Environmental Monitoring</p>
+          <p class="pub-authors">Gye Hyeon Lee†, Youngoh Kim†, Junhwa Oh†, Yun-Haeng Cho†, Sunwoo Lee, Jewook Kim, Minhyeok An, Dong Gyun Hong, <strong>Hwanseok Chang</strong>, Seung Yol Jeong, Matthew T. Flavin, Jeong-O Lee, JungHoon Lee, Jun Min Suh, Seokwoo Jeon, Young-Seok Shim*, Seyong Oh*, Myungwoo Choi*, and Donghwi Cho*</p>
           <p class="pub-journal">Nature Communications (Accepted)</p>
         </div>
       </div>
 
-      <div class="pub-item" data-category="accepted">
-        <p class="pub-num">acc.2</p>
-        <div>
-          <span class="pub-badge accepted">Accepted</span>
-          <p class="pub-title">Photoactivated Chemical Sensing Payload for Drone-Enabled Remote Environmental Monitoring</p>
-          <p class="pub-authors">Gye Hyeon Lee†, Youngoh Kim†, Junhwa Oh†, Yun-Haeng Cho†, Sunwoo Lee, Jewook Kim, Minhyeok An, Dong Gyun Hong, <strong>Hwanseok Chang</strong>, Seung Yol Jeong, Matthew T. Flavin, Jeong-O Lee, JungHoon Lee, Jun Min Suh, Seokwoo Jeon, Young-Seok Shim*, Seyong Oh*, Myungwoo Choi*, and Donghwi Cho*</p>
-          <p class="pub-journal">Nature Communications (Accepted)</p>
+      <div class="pub-item" data-category="published" id="s41467-026-80704-4">
+        <p class="pub-num">[5]</p>
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div class="pub-preview">
+            <button type="button" class="pub-image-button" onclick="openLightbox('paper5.jpg', 'First page of Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures')" aria-label="Enlarge first page of Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures">
+              <img src="paper5.jpg" width="993" height="1319" alt="First page of Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures" loading="lazy">
+              <span class="pub-image-caption">Click to enlarge</span>
+            </button>
+            <span class="pub-image-caption">&copy; The Author(s) 2026<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-ND 4.0</a></span>
+          </div>
+          <div>
+            <span class="pub-badge published">Published</span>
+            <p class="pub-title">Activation-free gas sensing via physisorption-engineered van der Waals nanoarchitectures</p>
+            <p class="pub-authors"><strong>Hwanseok Chang†</strong>, Sunwoo Lee†, Youngkwon Kim†, Yea-Lee Lee, Yun-Gyu Lee, Jae Hun Hwang, Gyu-Li Kim, Gye Hyeon Lee, Dong Gyun Hong, Seung Yol Jeong, Yongseong Kim, Hak-Young Ahn, Seonggwang Yoo, Young-Seok Shim, Jung-Hoon Lee, Taeyong Eom, Jeong-O Lee, Seokwoo Jeon, Kwangjae Lee*, Myungwoo Choi*, and Donghwi Cho*</p>
+            <p class="pub-journal">Nature Communications, published online <time datetime="2026-12-24">24 December 2026</time></p>
+            <p class="pub-metrics metric-red" title="2025 Journal Impact Factor and JCR quartile">[IF=18.1, Multidisciplinary Sciences, Q1]</p>
+            <div class="pub-links"><a href="https://www.nature.com/articles/s41467-026-80704-4" target="_blank" rel="noopener noreferrer" class="pub-link">DOI 10.1038/s41467-026-80704-4</a></div>
+          </div>
         </div>
       </div>
       <div class="pub-item" data-category="published">
